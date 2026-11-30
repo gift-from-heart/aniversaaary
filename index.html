@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Saneey ♡</title>
+
+<style>
+:root {
+  --pink:#ffb5cc;
+  --rose:#e879a0;
+  --lavender:#e9ddff;
+  --purple:#9476b8;
+  --cream:#fff9f2;
+  --brown:#765260;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  font-family:'Trebuchet MS',sans-serif;
+  background:var(--cream);
+  color:var(--brown);
+  text-align:center;
+  overflow-x:hidden;
+}
+
+h1,h2,h3 { color:#d65e8c; }
+
+h1 { font-size:clamp(36px,8vw,65px); }
+h2 { font-size:30px; }
+
+p { line-height:1.8; }
+
+section {
+  padding:65px 18px;
+  position:relative;
+}
+
+button {
+  border:0;
+  border-radius:30px;
+  padding:13px 23px;
+  margin:7px;
+  background:var(--rose);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 0 #c85b80;
+  transition:.25s;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  background:#d65e8c;
+}
+
+.hero {
+  min-height:90vh;
+  padding:30px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(140deg,#ffe0eb,#eee3ff,#fff5e9);
+  position:relative;
+  overflow:hidden;
+}
+
+.subtitle {
+  letter-spacing:3px;
+  font-size:12px;
+  color:#a17ca9;
+  font-weight:bold;
+}
+
+.card {
+  max-width:750px;
+  margin:22px auto;
+  padding:25px;
+  background:white;
+  border:2px solid #f6d8e6;
+  border-radius:25px;
+  box-shadow:0 9px 25px #d6a4ba33;
+  line-height:2;
+}
+
+.pastel {
+  background:linear-gradient(140deg,#ffe5ee,#eee5ff,#fff6ec);
+}
+
+.hidden { display:none!important; }
+
+/* INDIVIDUAL PANDA STICKERS */
+
+.sticker-slot {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:105px;
+  height:105px;
+  margin:8px;
+  vertical-align:middle;
+}
+
+.sticker-slot canvas {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  animation:stickerFloat 3s ease-in-out infinite;
+}
+
+.sticker-slot.small {
+  width:72px;
+  height:72px;
+}
+
+.sticker-slot.large {
+  width:145px;
+  height:145px;
+}
+
+@keyframes stickerFloat {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  50% { transform:translateY(-8px) rotate(3deg); }
+}
+
+/* ENVELOPE */
+
+.envelope {
+  font-size:105px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform:translateY(-12px); }
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:15px;
+  max-width:850px;
+  margin:30px auto;
+}
+
+.gallery img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border:5px solid white;
+  border-radius:20px;
+  box-shadow:0 7px 20px #d7a4ba55;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.gallery img:hover {
+  transform:scale(1.04) rotate(-2deg);
+}
+
+/* LOVE LETTER */
+
+#letter {
+  text-align:left;
+  white-space:pre-line;
+}
+
+/* PROMISES */
+
+.promise {
+  text-align:left;
+  line-height:2.3;
+}
+
+/* GIFT */
+
+.gift {
+  font-size:105px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+
+/* PHOTO LIGHTBOX */
+
+#lightbox {
+  position:fixed;
+  inset:0;
+  background:#261321ee;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:15px;
+}
+
+#lightbox img {
+  max-width:95%;
+  max-height:75vh;
+  border:4px solid white;
+  border-radius:20px;
+}
+
+/* FLOATING DECORATIONS */
+
+.floating {
+  position:fixed;
+  z-index:10;
+  pointer-events:none;
+  animation:fall 6s linear forwards;
+}
+
+@keyframes fall {
+  from { transform:translateY(-10vh) rotate(0);opacity:1; }
+  to { transform:translateY(110vh) rotate(300deg);opacity:0; }
+}
+
+footer {
+  background:#f9dfeb;
+  padding:40px 15px;
+}
+
+@media(max-width:500px) {
+  section { padding:48px 14px; }
+  .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .gallery img { height:170px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ORIGINAL STICKER SHEET, USED FOR CROPPING -->
+<img id="stickerSource"
+     src="kawai1.jpeg"
+     alt=""
+     style="display:none">
+
+<!-- OPENING LETTER -->
+
+<div class="hero" id="intro">
+
+  <div class="sticker-slot large" data-sticker="0"></div>
+  <div class="sticker-slot" data-sticker="1"></div>
+
+  <p class="subtitle">A LITTLE WORLD MADE JUST FOR YOU</p>
+
+  <h1>Dear Saneey ♡</h1>
+
+  <p>Someone has a special letter waiting for you...</p>
+
+  <div class="envelope" onclick="openLetter()">💌</div>
+
+  <button onclick="openLetter()">Open Your Special Letter</button>
+
+  <p>Made with 365 days of love. 🌷</p>
+
+</div>
+
+
+<main id="main" class="hidden">
+
+<!-- HOME -->
+
+<header class="hero">
+
+  <p class="subtitle">STRAWBERRY DREAM LOVE STORY</p>
+
+  <div>
+    <div class="sticker-slot" data-sticker="2"></div>
+    <div class="sticker-slot large" data-sticker="3"></div>
+    <div class="sticker-slot" data-sticker="4"></div>
+  </div>
+
+  <h1>Happy 1st Anniversary</h1>
+
+  <h2>My Saneey ♡</h2>
+
+  <p>
+    One beautiful year.<br>
+    Countless little memories.<br>
+    One special person.
+  </p>
+
+  <button onclick="goTo('loveletter')">
+    Our Little Story ↓
+  </button>
+
+</header>
+
+
+<!-- LOVE LETTER -->
+
+<section id="loveletter">
+
+  <div class="sticker-slot large" data-sticker="5"></div>
+
+  <h2>A Letter From My Heart 💌</h2>
+
+  <div class="card" id="letter">
+
+My sweetest Saneey,
+
+Happy first anniversary, my favourite person.
+
+One year ago, a beautiful chapter of my life started.
+I never knew that someone could become such a special
+part of my everyday life.
+
+Thank you for all the smiles, conversations,
+funny moments, little arguments, laughter,
+and memories that we have made together.
+
+Even when we are far apart,
+you are someone I love making time for.
+
+I cannot promise that every day will be perfect.
+But I promise to communicate, listen,
+respect you and keep putting effort into us.
+
+I want to support your dreams,
+celebrate your achievements,
+and grow together as two individuals.
+
+I hope one day we can look back at our
+long-distance journey and smile at everything
+we have learned along the way.
+
+Happy one year, Saneey.
+
+You are a beautiful part of my story.
+
+With lots of love,
+Your person ♡
+
+  </div>
+
+  <div class="sticker-slot" data-sticker="6"></div>
+
+</section>
+
+
+<!-- SECRET PHOTO GALLERY -->
+
+<section class="pastel">
+
+  <div class="sticker-slot large" data-sticker="7"></div>
+
+  <h2>Our Secret Memory Gallery 📸</h2>
+
+  <p>Six little windows into our beautiful memories.</p>
+
+  <div class="gallery">
+
+    <img src="pic1.jpeg" alt="Memory 1"
+         onclick="showPhoto(this)"
+         onerror="imageError(this)">
+
+    <img src="pic2.jpeg" alt="Memory 2"
+         onclick="showPhoto(this)"
+         onerror="imageError(this)">
+
+    <img src="pic3.jpeg" alt="Memory 3"
+         onclick="showPhoto(this)"
+         onerror="imageError(this)">
+
+    <img src="pic4.jpeg" alt="Memory 4"
+         onclick="showPhoto(this)"
+         onerror="imageError(this)">
+
+    <img src="pic6.jpeg" alt="Memory 5"
+         onclick="showPhoto(this)"
+         onerror="imageError(this)">
+
+    <img src="pic7.jpeg" alt="Memory 6"
+         onclick="showPhoto(this)"
+         onerror="imageError(this)">
+
+  </div>
+
+  <div class="sticker-slot" data-sticker="8"></div>
+
+  <p>Every picture has a story. Every story is ours. ♡</p>
+
+</section>
+
+
+<!-- PANDA SECRET MESSAGES -->
+
+<section>
+
+  <div class="sticker-slot" data-sticker="9"></div>
+
+  <h2>Panda's Secret Messages 🐼</h2>
+
+  <p>Tap the button to receive a little love note.</p>
+
+  <div class="card">
+
+    <div class="sticker-slot" data-sticker="10"></div>
+
+    <h3 id="pandaMessage">
+      A little panda has a message for you...
+    </h3>
+
+    <button onclick="randomMessage()">
+      Open My Secret Message 💗
+    </button>
+
+  </div>
+
+  <div class="sticker-slot" data-sticker="11"></div>
+
+</section>
+
+
+<!-- PROMISE BOOK -->
+
+<section class="pastel">
+
+  <div class="sticker-slot large" data-sticker="12"></div>
+
+  <h2>Our Little Promise Book 🤍</h2>
+
+  <div class="card promise">
+
+    💗 I promise to respect your feelings.<br>
+    💗 I promise to communicate honestly.<br>
+    💗 I promise to listen when you need me.<br>
+    💗 I promise to support your dreams.<br>
+    💗 I promise to respect your personal space.<br>
+    💗 I promise to make time for us.<br>
+    💗 I promise to appreciate the little things.<br>
+    💗 I promise to be patient during difficult days.<br>
+    💗 I promise to keep learning and growing.<br>
+    💗 I promise to choose kindness over ego.<br>
+    💗 I promise to celebrate your happiness.<br>
+    💗 I promise to keep making memories with you.
+
+  </div>
+
+  <div class="sticker-slot" data-sticker="13"></div>
+
+</section>
+
+
+<!-- LONG DISTANCE -->
+
+<section>
+
+  <div class="sticker-slot large" data-sticker="14"></div>
+
+  <h2>Our Little Long-Distance World 🌙</h2>
+
+  <div class="card">
+
+    <div class="sticker-slot" data-sticker="15"></div>
+
+    <h3>Different places, one special story.</h3>
+
+    <p>
+      Different schedules, but we can make time.<br>
+      Different places, but we can share our stories.<br>
+      Different days, but we can create memories.<br><br>
+
+      Distance is one chapter of our story,
+      not the whole story.
+    </p>
+
+    <div class="sticker-slot" data-sticker="16"></div>
+
+  </div>
+
+</section>
+
+
+<!-- OPEN WHEN LETTERS -->
+
+<section class="pastel">
+
+  <div class="sticker-slot" data-sticker="17"></div>
+
+  <h2>Open When... 💌</h2>
+
+  <p>Little letters for different kinds of days.</p>
+
+  <button onclick="openWhen('sad')">When You're Sad</button>
+
+  <button onclick="openWhen('miss')">When You Miss Me</button>
+
+  <button onclick="openWhen('happy')">When You're Happy</button>
+
+  <button onclick="openWhen('sleep')">Before Sleeping</button>
+
+  <div class="card" id="whenMessage">
+    Choose a little letter, Saneey. ♡
+  </div>
+
+  <div class="sticker-slot" data-sticker="18"></div>
+
+</section>
+
+
+<!-- VIRTUAL GIFT -->
+
+<section>
+
+  <div class="sticker-slot" data-sticker="19"></div>
+
+  <h2>A Special Gift For You 🎁</h2>
+
+  <p>Something is hiding inside this little gift box.</p>
+
+  <div class="gift" onclick="openGift()" id="gift">
+    🎁
+  </div>
+
+  <div class="card hidden" id="giftMessage">
+
+    <div class="sticker-slot large" data-sticker="20"></div>
+
+    <h2>Surprise, Saneey!</h2>
+
+    <p>
+      If I could give you one gift,
+      it would be a collection of all the
+      happy moments we still have to create.
+    </p>
+
+    <h2>You deserve all the little joys. 💗</h2>
+
+  </div>
+
+</section>
+
+
+<!-- MINI GAME -->
+
+<section class="pastel">
+
+  <div class="sticker-slot" data-sticker="21"></div>
+
+  <h2>A Tiny Love Game 🎀</h2>
+
+  <h3>What is my favourite kind of day?</h3>
+
+  <button onclick="answer(0)">A day with you</button>
+
+  <button onclick="answer(1)">A day full of laughter</button>
+
+  <div class="card" id="gameAnswer">
+    Choose your answer, Saneey.
+  </div>
+
+  <div class="sticker-slot" data-sticker="22"></div>
+
+</section>
+
+
+<!-- FINAL SURPRISE -->
+
+<section id="final">
+
+  <div class="sticker-slot large" data-sticker="23"></div>
+
+  <h2>One Last Surprise 💍</h2>
+
+  <p>
+    Saneey, there is one more little message waiting for you.
+  </p>
+
+  <button onclick="proposal()">
+    Open My Final Surprise 💌
+  </button>
+
+  <div class="card hidden" id="proposalMessage">
+
+    <div class="sticker-slot large" data-sticker="24"></div>
+
+    <h1>My Saneey ♡</h1>
+
+    <h2>Will you keep making beautiful memories with me?</h2>
+
+    <p>
+      I cannot predict every part of our future.
+
+      But I hope we keep growing,
+      supporting each other,
+      laughing together,
+      and choosing kindness.
+
+      Thank you for being part of my life.
+    </p>
+
+    <h1>Happy Anniversary! 💗</h1>
+
+    <div class="sticker-slot" data-sticker="25"></div>
+
+    <p>One year down. More beautiful chapters to come.</p>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <div class="sticker-slot large" data-sticker="26"></div>
+
+  <h2>Made With Love For Saneey</h2>
+
+  <p>Our little strawberry dream. ♡</p>
+
+  <p>One year, countless memories, and more to create.</p>
+
+  <div class="sticker-slot" data-sticker="27"></div>
+
+</footer>
+
+</main>
+
+
+<!-- PHOTO VIEWER -->
+
+<div id="lightbox" onclick="closePhoto()">
+
+  <img id="largePhoto" alt="Our memory">
+
+  <button>Close Photo ✕</button>
+
+</div>
+
+
+<script>
+
+/* ===================================
+   INDIVIDUAL KAWAII STICKER CROPPING
+   =================================== */
+
+const stickerSource = document.getElementById('stickerSource');
+
+function createPandaStickers() {
+
+  if (!stickerSource.complete ||
+      !stickerSource.naturalWidth) {
+    stickerSource.onload = createPandaStickers;
+    return;
+  }
+
+  const cols = 6;
+  const rows = 6;
+
+  const cellW = stickerSource.naturalWidth / cols;
+
+  // Exclude the bottom text/banner strip.
+  const contentH = stickerSource.naturalHeight * 0.923;
+  const cellH = contentH / rows;
+
+  const targets = document.querySelectorAll('[data-sticker]');
+
+  targets.forEach((slot, index) => {
+
+    const stickerIndex = Number(slot.dataset.sticker);
+
+    const col = stickerIndex % cols;
+    const row = Math.floor(stickerIndex / cols) % rows;
+
+    const canvas = document.createElement('canvas');
+
+    canvas.width = Math.round(cellW);
+    canvas.height = Math.round(cellH);
+
+    const ctx = canvas.getContext('2d', {
+      willReadFrequently:true
+    });
+
+    ctx.drawImage(
+      stickerSource,
+      Math.round(col * cellW),
+      Math.round(row * cellH),
+      Math.ceil(cellW),
+      Math.ceil(cellH),
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+    // Remove the pale pink background connected to the edges.
+    removePinkBackground(ctx, canvas.width, canvas.height);
+
+    slot.replaceChildren(canvas);
+
+  });
+
+}
+
+
+/* EDGE-CONNECTED BACKGROUND REMOVAL */
+
+function removePinkBackground(ctx, width, height) {
+
+  const imageData = ctx.getImageData(0,0,width,height);
+  const pixels = imageData.data;
+
+  const visited = new Uint8Array(width * height);
+  const queue = [];
+
+  function isBackground(pos) {
+
+    const i = pos * 4;
+
+    const r = pixels[i];
+    const g = pixels[i+1];
+    const b = pixels[i+2];
+
+    return r > 225 &&
+           g > 210 &&
+           b > 205 &&
+           r > g + 3 &&
+           g >= b - 5;
+  }
+
+  // Add all four edges.
+  for (let x=0; x<width; x++) {
+    queue.push(x);
+    queue.push((height-1)*width+x);
+  }
+
+  for (let y=0; y<height; y++) {
+    queue.push(y*width);
+    queue.push(y*width+width-1);
+  }
+
+  let head=0;
+
+  while(head < queue.length) {
+
+    const pos=queue[head++];
+
+    if(pos<0 || pos>=width*height || visited[pos]) {
+      continue;
+    }
+
+    visited[pos]=1;
+
+    if(!isBackground(pos)) continue;
+
+    pixels[pos*4+3]=0;
+
+    const x=pos%width;
+    const y=Math.floor(pos/width);
+
+    if(x>0) queue.push(pos-1);
+    if(x<width-1) queue.push(pos+1);
+    if(y>0) queue.push(pos-width);
+    if(y<height-1) queue.push(pos+width);
+
+  }
+
+  ctx.putImageData(imageData,0,0);
+
+}
+
+
+/* ===================================
+   OPENING LETTER
+   =================================== */
+
+function openLetter() {
+
+  document.getElementById('intro').classList.add('hidden');
+
+  document.getElementById('main').classList.remove('hidden');
+
+  window.scrollTo(0,0);
+
+}
+
+
+/* ===================================
+   NAVIGATION
+   =================================== */
+
+function goTo(id) {
+
+  document.getElementById(id).scrollIntoView({
+    behavior:'smooth'
+  });
+
+}
+
+
+/* ===================================
+   PHOTO GALLERY
+   =================================== */
+
+function showPhoto(img) {
+
+  document.getElementById('largePhoto').src=img.src;
+
+  document.getElementById('lightbox').style.display='flex';
+
+}
+
+function closePhoto() {
+
+  document.getElementById('lightbox').style.display='none';
+
+}
+
+function imageError(img) {
+
+  img.alt='Photo not found: '+img.getAttribute('src');
+
+  img.style.display='none';
+
+  console.error('Check photo filename:',img.getAttribute('src'));
+
+}
+
+document.addEventListener('keydown',function(e) {
+
+  if(e.key==='Escape') closePhoto();
+
+});
+
+
+/* ===================================
+   RANDOM PANDA MESSAGES
+   =================================== */
+
+const messages=[
+
+  "You are my favourite notification. 💗",
+
+  "Sending you one thousand panda hugs! 🐼",
+
+  "You make ordinary days special.",
+
+  "I am always cheering for your dreams.",
+
+  "You deserve kindness and happiness.",
+
+  "Same moon, different windows. 🌙",
+
+  "A little reminder that you are appreciated.",
+
+  "Panda says: Smile, Saneey! 🎀",
+
+  "One day, more memories and fewer screens.",
+
+  "Thank you for being wonderfully you.",
+
+  "You are a beautiful part of my story.",
+
+  "May we always treat each other kindly.",
+
+  "Sending a strawberry-flavoured hug! 🍓",
+
+  "Today is another chance to make a happy memory.",
+
+  "You are appreciated more than you know. ♡",
+
+  "You deserve a day full of little joys.",
+
+  "Panda says you are special! 🐼",
+
+  "Keep shining, my favourite human."
+
+];
+
+function randomMessage() {
+
+  const i=Math.floor(Math.random()*messages.length);
+
+  document.getElementById('pandaMessage').textContent=messages[i];
+
+}
+
+
+/* ===================================
+   OPEN WHEN LETTERS
+   =================================== */
+
+function openWhen(type) {
+
+  const letters={
+
+    sad:
+    "Dear Saneey, it is okay to have difficult days. Take things slowly. You deserve kindness, care and peace. ♡",
+
+    miss:
+    "Imagine a cute panda sending you the biggest virtual hug. Until we meet, let's keep sharing little moments. 🐼",
+
+    happy:
+    "I hope you celebrate your little victories. Your dreams and happiness matter. Keep shining! 🌷",
+
+    sleep:
+    "Goodnight, Saneey. Rest well, leave today's worries behind and have sweet dreams. 🌙"
+
+  };
+
+  document.getElementById('whenMessage').textContent=letters[type];
+
+}
+
+
+/* ===================================
+   VIRTUAL GIFT BOX
+   =================================== */
+
+function openGift() {
+
+  document.getElementById('gift').textContent='💝';
+
+  document.getElementById('giftMessage').classList.remove('hidden');
+
+  document.getElementById('giftMessage').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+}
+
+
+/* ===================================
+   LOVE GAME
+   =================================== */
+
+function answer(choice) {
+
+  const replies=[
+
+    "Correct! Any day with you is a beautiful day. ♡",
+
+    "Yes! Laughing together makes the best memories. 🐼"
+
+  ];
+
+  document.getElementById('gameAnswer').textContent=replies[choice];
+
+}
+
+
+/* ===================================
+   FINAL SURPRISE
+   =================================== */
+
+function proposal() {
+
+  document.getElementById('proposalMessage').classList.remove('hidden');
+
+  document.getElementById('proposalMessage').scrollIntoView({
+    behavior:'smooth',
+    block:'center'
+  });
+
+}
+
+
+/* ===================================
+   FLOATING HEARTS AND FLOWERS
+   =================================== */
+
+const decorations=[
+  '💗','💕','♡','🎀','✨','🌸','🍓'
+];
+
+setInterval(function() {
+
+  const item=document.createElement('div');
+
+  item.className='floating';
+
+  item.textContent=decorations[
+    Math.floor(Math.random()*decorations.length)
+  ];
+
+  item.style.left=Math.random()*100+'vw';
+
+  item.style.top='-30px';
+
+  item.style.fontSize=(15+Math.random()*18)+'px';
+
+  document.body.appendChild(item);
+
+  setTimeout(function() {
+    item.remove();
+  },6000);
+
+},1100);
+
+
+/* CREATE STICKERS */
+
+if(stickerSource.complete && stickerSource.naturalWidth) {
+  createPandaStickers();
+} else {
+  stickerSource.addEventListener('load',createPandaStickers);
+}
+
+</script>
+
+</body>
+</html>
